@@ -1,25 +1,36 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState, useEffect } from "react";
+import Login from "./components/Login";
+import Signup from "./components/Signup";
+import Todo from "./components/Todo";
+import Navbar from "./components/Navbar";
+import "./App.css";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+  const [user, setUser] = useState("");
+  const [page, setPage] = useState("login");
+
+  useEffect(() => {
+    const saved = localStorage.getItem("currentUser");
+    if (saved) setUser(saved);
+  }, []);
+
+  const logout = () => {
+    localStorage.removeItem("currentUser");
+    setUser("");
+  };
+
+  if (user) {
+    return (
+      <>
+        <Navbar user={user} logout={logout} />
+        <Todo user={user} />
+      </>
+    );
+  }
+
+  return page === "login"
+    ? <Login setUser={setUser} setPage={setPage} />
+    : <Signup setPage={setPage} />;
 }
 
 export default App;

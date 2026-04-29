@@ -1,38 +1,213 @@
-.App {
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #222;
+  color: white;
+  z-index: 1000;
+}
+
+.nav-inner {
+  max-width: 900px;
+  margin: auto;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.nav-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.username {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.logout-btn {
+  background: red;
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+/* CENTER AUTH */
+.auth-wrapper {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* AUTH BOX */
+.auth-box {
+  background: white;
+  padding: 20px;
+  width: 300px;
+  border: 1px solid #ddd;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.auth-box h3 {
+  margin-top: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.auth-box input {
+  width: 100%;
+  padding: 8px;
+  margin: 8px 0;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* PASSWORD SHOW/HIDE */
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  padding-right: 50px;
+}
+
+.password-box span {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 12px;
+  color: blue;
+}
+
+/* LINK */
+.link {
+  color: blue;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* TODO */
+.container {
+  margin-top: 70px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  padding: 10px;
+}
+
+.todo-box {
+  width: 350px;
+  background: white;
+  padding: 15px;
+  border: 1px solid #ddd;
+}
+
+.todo-box h3 {
+  margin-top: 0;
+}
+
+/* INPUT */
+.input-row {
+  display: flex;
+  gap: 5px;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 8px;
+}
+
+/* BUTTON */
+button {
+  padding: 6px 10px;
+  border: none;
+  background: #333;
   color: white;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
+button:hover {
+  opacity: 0.9;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.delete {
+  background: red;
+}
+
+.cancel {
+  background: gray;
+}
+
+/* LIST */
+.list {
+  margin-top: 10px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.item span {
+  cursor: pointer;
+}
+
+/* DONE */
+.done {
+  text-decoration: line-through;
+  color: gray;
+}
+
+/* EMPTY */
+.empty {
+  text-align: center;
+  color: gray;
+  font-size: 14px;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 600px) {
+
+  .nav-inner {
+    padding: 10px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .todo-box {
+    width: 100%;
   }
+
+  .input-row {
+    flex-direction: column;
+  }
+
+  .input-row button {
+    width: 100%;
+  }
+
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
 }
