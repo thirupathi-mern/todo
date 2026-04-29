@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
@@ -68,3 +69,13 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+=======
+# todo-target
+1. Todo Web Application | React.js
+Developed a responsive Todo application using React.js
+Implemented user authentication (Login/Signup)
+Built full CRUD functionality for task management
+Used localStorage to persist user data across sessions
+Managed component-based architecture using React Hooks (useState, useEffect)
+Designed a clean and user-friendly UI for mobile and desktop
+>>>>>>> f4c4ed1252af9f49a8930ec3c0ff50957818a4fa
